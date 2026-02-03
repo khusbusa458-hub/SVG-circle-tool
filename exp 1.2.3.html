@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Easy SVG Circle Tool</title>
+  <style>
+    body{
+      font-family: Arial;
+      background:#f5f7fb;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+    .box{
+      background:white;
+      padding:20px;
+      width:420px;
+      border-radius:10px;
+      text-align:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    svg{
+      width:100%;
+      height:300px;
+      border:2px dashed #ccc;
+      margin-top:10px;
+      cursor:crosshair;
+    }
+    button{
+      padding:6px 14px;
+      background:#1e6cff;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <button id="undoBtn">Undo</button>
+    <input type="color" id="color" value="#1e6cff">
+
+    <svg id="canvas"></svg>
+
+    <p>Circles: <span id="count">0</span></p>
+  </div>
+
+  <script>
+    let canvas = document.getElementById("canvas");
+    let color = document.getElementById("color");
+    let count = document.getElementById("count");
+    let undoBtn = document.getElementById("undoBtn");
+
+    let circles = [];
+
+    canvas.onclick = function(e){
+      let r = canvas.getBoundingClientRect();
+      let x = e.clientX - r.left;
+      let y = e.clientY - r.top;
+
+      let c = document.createElementNS("http://www.w3.org/2000/svg","circle");
+      c.setAttribute("cx", x);
+      c.setAttribute("cy", y);
+      c.setAttribute("r", 6);
+      c.setAttribute("fill", color.value);
+
+      canvas.appendChild(c);
+      circles.push(c);
+
+      count.innerText = circles.length;
+    };
+
+    // undo => remove last circle
+    undoBtn.onclick = function(){
+      if(circles.length > 0){
+        circles.pop().remove();
+        count.innerText = circles.length;
+      }
+    };
+  </script>
+</body>
+</html>
